@@ -1,5 +1,5 @@
 // 射線左側的區域交集, 預設 area = 0 return {}
-// 需要點/線段 -> >= 都改 >, assert 拿掉, 在外面特判 area == 0, 去重
+// 需要點/線段 => >= 都改 >, assert 拿掉, 在外面特判 area == 0, 去重
 vector<P> hp(vector<Line> lines) {
 	auto sgn = [](P p) { return p.y > 0 || (p.y == 0 && p.x > 0) ? 1 : -1; };
 	sort(lines.begin(), lines.end(), [&](auto l1, auto l2) {
