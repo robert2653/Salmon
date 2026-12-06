@@ -1,4 +1,4 @@
-// rooted tree, non-rooted: use centriod as roots
+// rooted tree, non-rooted: use centroid as roots
 ull seed = mt19937_64(114514)();
 ull shift(ull x) {
 	x ^= x << 13;
