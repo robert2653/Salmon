@@ -24,13 +24,13 @@ struct SAM {
 			t[p].next[c] = cur;
 			p = t[p].link;
 		}
-		if (p == -1) {
+		if (p == -1) { // 第一類
 			t[cur].link = 0;
 		} else {
 			int q = t[p].next[c];
 			if (t[p].len + 1 == t[q].len) {
-				t[cur].link = q;
-			} else {
+				t[cur].link = q; // A 類
+			} else { // B 類
 				int r = newNode();
 				t[r] = t[q];
 				t[r].len = t[p].len + 1;
@@ -58,7 +58,7 @@ void solve(int n, string s, ll k) { // Substring Order II
 		g[sam.t[i].link].push_back(i);
 	[&](this auto &&self, int u) -> void {
 		for (auto v : g[u]) self(v), cnt[u] += cnt[v];
-	}; (0);
+	} (0);
 
 	vector<ll> dp(sz, -1);
 	// for any path from root, how many substring's prefix is the the path string
