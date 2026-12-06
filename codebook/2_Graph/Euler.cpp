@@ -1,8 +1,8 @@
-vector<int> ans;
+vector<int> ans; // 字典序最小 => sort g[u]
 [&](this auto &&self, int u) -> void {
 	while (g[u].size()) {
-		int v = *g[u].begin();
-		g[u].erase(v);
+		int v = g[u].back();
+		g[u].pop_back();
 		self(v);
 	}
 	ans.push_back(u);
