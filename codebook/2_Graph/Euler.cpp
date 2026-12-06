@@ -1,4 +1,4 @@
-vector<int> ans; // 字典序最小 => sort g[u] 由大到小
+vector<int> ans; // 字典序最小 => sort g[u]
 [&](this auto &&self, int u) -> void {
 	while (g[u].size()) {
 		int v = g[u].back();
