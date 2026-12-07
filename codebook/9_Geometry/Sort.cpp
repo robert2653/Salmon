@@ -17,7 +17,7 @@ struct PolarCmp { // 以 l.a 為中心, 從 l 的方向開始轉, 角度範圍 [
 		int c = sign(cross(d, p)) * s, t = sign(dot(d, p));
 		return c == 0 && t == 0 ? 0 : c < 0 || (c == 0 && t < 0) ? 2 : 1;
 	}
-	bool operator()(P p, P q) const {
+	bool operator()(P p, P q) const { // p first than q?
 		p = p - o, q = q - o;
 		if (half(p) != half(q)) return half(p) < half(q);
 		int c = sign(cross(p, q)) * s;

@@ -48,3 +48,8 @@ struct Delaunay {
 		}
 	}
 };
+Pt<double> circumcenter(P a, P b, P c) { // a, b, c 的外接圓圓心, 不能共線
+	b = b - a, c = c - a;
+	double d = 2.0 * cross(b, c), B = abs2(b), C = abs2(c);
+	return {a.x + (c.y * B - b.y * C) / d, a.y + (b.x * C - c.x * B) / d};
+}
