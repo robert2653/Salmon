@@ -3,9 +3,7 @@
 template<class T> struct Line {
 	static inline vector<ll> pts; // 離散化, 記得 clear
 	T m, b;
-	T eval(ll x) const {
-		return m * pts[x] + b;
-	}
+	T eval(ll x) const { return m * pts[x] + b; }
 }; // ef38a8
 template<class T, class F = less<T>> struct LiChaoSeg {
 	F cmp = F();

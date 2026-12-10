@@ -36,11 +36,8 @@ struct HLD {
 	}
 	int lca(int u, int v) {
 		while (top[u] != top[v]) {
-			if (dep[top[u]] > dep[top[v]]) {
-				u = par[top[u]];
-			} else {
-				v = par[top[v]];
-			}
+			if (dep[top[u]] > dep[top[v]]) u = par[top[u]];
+			else v = par[top[v]];
 		}
 		return dep[u] < dep[v] ? u : v;
 	}
@@ -52,7 +49,7 @@ struct HLD {
 		int d = dep[u] - k;
 		while (dep[top[u]] > d) u = par[top[u]];
 		return seq[in[u] - dep[u] + d];
-	} // c26ac4
+	} // b646ef
 	bool isAncester(int u, int v) {
 		return in[u] <= in[v] && in[v] < out[u];
 	} // 2ca857

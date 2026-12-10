@@ -16,9 +16,8 @@ struct EBCC { // CF/contest/1986/pF
 			if (dfn[y] == -1) {
 				dfs(y, x);
 				low[x] = min(low[x], low[y]);
-				if (low[y] > dfn[x]) {
+				if (low[y] > dfn[x])
 					bridges.emplace_back(x, y);
-				}
 			} else if (bel[y] == -1) {
 				low[x] = min(low[x], dfn[y]);
 			}
@@ -37,7 +36,7 @@ struct EBCC { // CF/contest/1986/pF
 		for (int i = 0; i < n; i++)
 			if (dfn[i] == -1) dfs(i, -1);
 		return bel;
-	} // e0899d
+	} // dda760
 	struct Graph {
 		int n;
 		vector<pair<int, int>> edges;
@@ -49,11 +48,10 @@ struct EBCC { // CF/contest/1986/pF
 		for (int i = 0; i < n; i++) {
 			g.siz[bel[i]]++;
 			for (auto j : adj[i]) {
-				if (bel[i] < bel[j]) {
+				if (bel[i] < bel[j])
 					g.edges.emplace_back(bel[i], bel[j]);
-				} else if (bel[i] == bel[j] && i < j) {
+				else if (bel[i] == bel[j] && i < j)
 					g.cnte[bel[i]]++;
-				}
 			}
 		}
 		return g;

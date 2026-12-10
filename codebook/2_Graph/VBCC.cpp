@@ -65,11 +65,8 @@ struct VBCC {
 			for (int u : bcc[i]) in[u] = true;
 			int cnte = 0;
 			for (int u : bcc[i]) {
-				if (ap[u]) {
-					g.edges.emplace_back(g.bel[u], i); 
-				} else {
-					g.bel[u] = i, g.siz[i]++;
-				}
+				if (ap[u]) g.edges.emplace_back(g.bel[u], i);
+				else g.bel[u] = i, g.siz[i]++;
 				for (int v : adj[u]) if (in[v]) cnte++;
 			}
 			g.cnte[i] = cnte / 2;

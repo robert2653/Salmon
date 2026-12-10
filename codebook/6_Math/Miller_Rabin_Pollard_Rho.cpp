@@ -35,9 +35,7 @@ ll findFactor(ll n) {
 	for (ll p : small)
 		if (n % p == 0) return p;
 	ll x, y = 2, d, t = 1;
-	auto f = [&](ll a) {
-		return (mul(a, a, n) + t) % n;
-	};
+	auto f = [&](ll a) { return (mul(a, a, n) + t) % n; };
 	for (int l = 2; ; l *= 2) {
 		x = y;
 		int m = min(l, 32);
