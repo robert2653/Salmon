@@ -53,7 +53,7 @@ template<class T = ll> struct LazyDSU {
 		if (siz[x] < siz[y]) swap(x, y);
 		siz[x] += siz[y];
 		f[y] = x;
-		d[y] = tag[y] - tag[x];   // 抵消 x 的舊 tag，保留 y 的舊 tag
+		d[y] = tag[y] - tag[x]; // 抵消 x 的舊 tag，保留 y 的舊 tag
 		return true;
 	}
 	void add(int x, T v) { // x 所在集合的所有元素加 v
