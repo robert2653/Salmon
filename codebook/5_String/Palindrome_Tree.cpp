@@ -10,8 +10,7 @@ struct PAM {
 	};
 	vector<int> s;
 	vector<Node> t;
-	PAM() {
-		t.assign(2, Node());
+	PAM() : t(2) {
 		t[0].len = 0, t[0].fail = 1;
 		t[1].len = -1;
 	}

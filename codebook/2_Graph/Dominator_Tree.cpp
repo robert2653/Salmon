@@ -3,7 +3,7 @@ struct DominatorTree {
 	int n, id = 0;
 	vector<vector<int>> adj, radj, bucket;
 	vector<int> sdom, dom, vis, rev, pa, rt, mn, res;
-	DominatorTree(int n) : n(n), adj(n), radj(n), bucket(n), sdom(n), dom(n, -1), vis(n, -1), rev(n), pa(n), rt(n), mn(n), res(n) {}
+	DominatorTree(int n) : n(n), adj(n), radj(n), bucket(n), sdom(n), dom(n, -1), vis(n, -1), rev(n), pa(n), rt(n), mn(n), res(n, -1) {}
 	void addEdge(int u, int v) { adj[u].push_back(v); }
 	int query(int v, int x) {
 		if (rt[v] == v) return x ? -1 : v;
@@ -33,7 +33,6 @@ struct DominatorTree {
 			}
 			if (i) rt[i] = pa[i];
 		}
-		res.assign(n, -1);
 		for (int i = 1; i < id; i++)
 			if (dom[i] != sdom[i]) dom[i] = dom[dom[i]];
 		for (int i = 1; i < id; i++) res[rev[i]] = rev[dom[i]];
