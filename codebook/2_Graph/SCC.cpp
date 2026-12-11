@@ -11,9 +11,8 @@ struct SCC {
 			if (dfn[y] == -1) {
 				dfs(y);
 				low[x] = min(low[x], low[y]);
-			} else if (bel[y] == -1) {
+			} else if (bel[y] == -1)
 				low[x] = min(low[x], dfn[y]);
-			}
 		}
 		if (dfn[x] == low[x]) {
 			int y;
@@ -29,7 +28,7 @@ struct SCC {
 		for (int i = 0; i < n; i++)
 			if (dfn[i] == -1) dfs(i);
 		return bel;
-	} // 1ebd5a
+	} // a717fa
 	struct Graph {
 		int n;
 		vector<pair<int, int>> edges;

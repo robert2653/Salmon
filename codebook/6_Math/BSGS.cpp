@@ -31,7 +31,7 @@ int exBSGS(int a, int b, int m) {
 		if (tmp == b) return k;
 	}
 	Z::setMod(m);
-	Z b_ = Z(b) * Z(tmp).inv();
+	Z b_ = Z(b) * exgcd(tmp, m).first; // m 不一定是質數
 	auto xs = BSGS(a, b_.x, m);
-	return xs.empty() ? -1 : *min_element(xs.begin(), xs.end()) + k;
-} // 3ed312
+	return xs.empty() ? -1 : ranges::min(xs) + k;
+} // 413270

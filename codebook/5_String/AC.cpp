@@ -8,11 +8,8 @@ struct AC {
 	};
 	vector<Node> t;
 	AC() : t(1) {}
-	int newNode() {
-		t.emplace_back();
-		return t.size() - 1;
-	}
-	int insert(const string &s) {
+	int newNode() { t.emplace_back(); return t.size() - 1; }
+	int insert(string s) {
 		int u = 0;
 		for (char c : s) {
 			if (!t[u].ch[c - 'a']) t[u].ch[c - 'a'] = newNode();
@@ -38,9 +35,7 @@ struct AC {
 					t[v].cnt += t[t[v].fail].cnt;
 					t[u].next[c] = v;
 					q.push(v);
-				} else {
-					t[u].next[c] = t[t[u].fail].next[c];
-				}
+				} else t[u].next[c] = t[t[u].fail].next[c];
 			}
 		}
 	}

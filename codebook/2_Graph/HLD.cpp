@@ -3,10 +3,8 @@ struct HLD {
 	vector<int> siz, top, dep, par, in, out, seq;
 	vector<vector<int>> adj;
 	HLD(int n) : n(n), siz(n), top(n), dep(n), par(n), in(n), out(n), seq(n), adj(n) {}
-	void addEdge(int u, int v) {
-		adj[u].push_back(v);
-		adj[v].push_back(u);
-	}
+	void addEdge(int u, int v)
+	{ adj[u].push_back(v), adj[v].push_back(u); }
 	void work(int rt = 0) {
 		top[rt] = rt;
 		dep[rt] = 0;
@@ -49,7 +47,7 @@ struct HLD {
 		int d = dep[u] - k;
 		while (dep[top[u]] > d) u = par[top[u]];
 		return seq[in[u] - dep[u] + d];
-	} // b646ef
+	} // e9df77
 	bool isAncester(int u, int v) {
 		return in[u] <= in[v] && in[v] < out[u];
 	} // 2ca857

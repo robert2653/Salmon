@@ -2,7 +2,7 @@ struct Info {
 	static constexpr int DIM = 2;
 	array<int, DIM> x, L, R;
 	int v = 0, sum = 0;
-	void pull(const Info &l, const Info &r) {
+	void pull(Info l, Info r) {
 		sum = v + l.sum + r.sum;
 	}
 };
@@ -41,44 +41,37 @@ struct KDTree {
 		append(r[x]);
 		x = 0;
 	}
-	void addNode(const Info &i) {
+	void addNode(Info i) {
 		p.assign(1, info.size());
 		info.push_back(i);
 		for (int j = 0;; j++) {
 			if (!rt[j]) {
 				rt[j] = rebuild(0, p.size());
 				break;
-			} else {
-				append(rt[j]);
-			}
+			} else append(rt[j]);
 		}
 	}
-	Info query(int p, const array<int, DIM> &l, const array<int, DIM> &r) {
+	Info query(int p, array<int, DIM> l, array<int, DIM> r) {
 		if (!p) return Info();
 		bool inside = true;
-		for (int k = 0; k < DIM; k++) {
+		for (int k = 0; k < DIM; k++)
 			inside &= (l[k] <= info[p].L[k] && info[p].R[k] <= r[k]);
-		}
 		if (inside) return info[p];
-		for (int k = 0; k < DIM; k++) {
-			if (info[p].R[k] < l[k] || r[k] < info[p].L[k]) {
+		for (int k = 0; k < DIM; k++)
+			if (info[p].R[k] < l[k] || r[k] < info[p].L[k])
 				return Info();
-			}
-		}
 		Info ans;
 		inside = true;
-		for (int k = 0; k < DIM; k++) {
+		for (int k = 0; k < DIM; k++)
 			inside &= l[k] <= info[p].x[k] && info[p].x[k] <= r[k];
-		}
 		if (inside) ans = info[p];
 		ans.pull(query(this->l[p], l, r), query(this->r[p], l, r));
 		return ans;
 	}
-	Info query(const array<int, DIM> &l, const array<int, DIM> &r) {
+	Info query(array<int, DIM> l, array<int, DIM> r) {
 		Info res;
-		for (int i = 0; i <= lg; i++) {
+		for (int i = 0; i <= lg; i++)
 			res.pull(res, query(rt[i], l, r));
-		}
 		return res;
 	}
 };

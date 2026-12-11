@@ -1,5 +1,5 @@
 // returns <= 4n {w, u, v}; sort them and run Kruskal
-vector<array<ll, 3>> manhattanMST(vector<array<ll, 2>> p) {
+auto manhattanMST(vector<array<ll, 2>> p) {
 	int n = p.size();
 	vector<int> id(n);
 	iota(id.begin(), id.end(), 0);

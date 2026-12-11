@@ -82,9 +82,7 @@ struct Tag {
 		if (t.setv) {
 			setv = t.setv;
 			add = t.add;
-		} else {
-			add += t.add;
-		}
+		} else add += t.add;
 	}
 }; */
 struct Info { /*

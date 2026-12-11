@@ -47,8 +47,5 @@ struct LinkCutTree { // 加在註解後面
 		access(x), splay(x);
 		return info[x].asSubtree();
 	}
-	Info componentQuery(int x) {
-		makeRoot(x);
-		return info[x];
-	}
+	Info componentQuery(int x) { makeRoot(x); return info[x]; }
 };

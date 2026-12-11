@@ -8,10 +8,7 @@ int newNode() {
 	cnt[tot] = 0;
 	return tot;
 }
-void reset() {
-	tot = -1;
-	newNode();
-}
+void reset() { tot = -1; newNode(); }
 void add(const string &s, int i = 0, int p = 0) {
 	if (i == s.size()) {
 		cnt[p]++;

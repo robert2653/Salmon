@@ -10,14 +10,8 @@ struct PAM {
 	};
 	vector<int> s;
 	vector<Node> t;
-	PAM() : t(2) {
-		t[0].len = 0, t[0].fail = 1;
-		t[1].len = -1;
-	}
-	int newNode() {
-		t.emplace_back();
-		return t.size() - 1;
-	}
+	PAM() : t(2) { t[0].len = 0, t[0].fail = 1, t[1].len = -1; }
+	int newNode() { t.emplace_back(); return t.size() - 1; }
 	int getFail(int p, int i) {
 		while (i - t[p].len < 1 || s[i - t[p].len - 1] != s[i])
 			p = t[p].fail;

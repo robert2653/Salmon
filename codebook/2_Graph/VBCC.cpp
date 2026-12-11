@@ -4,10 +4,8 @@ struct VBCC {
 	vector<int> dfn, low, stk;
 	vector<bool> ap;
 	VBCC(int n) : n(n), adj(n), dfn(n, 0), low(n, 0), ap(n) {}
-	void addEdge(int u, int v) {
-		adj[u].push_back(v);
-		adj[v].push_back(u);
-	}
+	void addEdge(int u, int v)
+	{ adj[u].push_back(v), adj[v].push_back(u); }
 	void dfs(int x, int p = -1) {
 		int ch = 0;
 		dfn[x] = low[x] = ++cur;
@@ -41,7 +39,7 @@ struct VBCC {
 					bcc.emplace_back(1, i);
 					cnt++;
 				} else dfs(i);
-	} // 674cc5
+	} // 013301
 	struct Graph {
 		int n;
 		vector<pair<int, int>> edges;

@@ -1,4 +1,4 @@
-// a_i = c[0] * a_{i - 1} + c[1] * a_{i - 2} + ... + c[k - 1] * a_{i - k}
+// a_i = c[0] * a_{i - 1} + ... + c[k - 1] * a_{i - k}
 // q(x) = 1 - c[0] * x - c[1] * x^2 - ... - c[k - 1] * x^k
 // p(x) = (a * q).trunc(c.size())
 // return : a_n

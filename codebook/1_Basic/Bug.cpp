@@ -1,5 +1,5 @@
 #ifdef LOCAL
-template<class T> ostream &operator<<(ostream &o, vector<T> v) {
+template<class T> auto &operator<<(ostream &o, vector<T> v) {
 	for (T x : v) o << x << " ";
 	return o;
 }

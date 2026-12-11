@@ -7,12 +7,10 @@ struct LinkCutTree { // 1-based
 	LinkCutTree(int n) : info(n + 1), ch(n + 1), p(n + 1), rev(n + 1) {
 		// tag.resize(n + 1);
 	}
-	bool isrt(int x) {
-		return ch[p[x]][0] != x && ch[p[x]][1] != x;
-	}
-	int pos(int x) { // x 是其 par 的左/右
-		return ch[p[x]][1] == x;
-	}
+	bool isrt(int x)
+	{ return ch[p[x]][0] != x && ch[p[x]][1] != x; }
+	int pos(int x) // x 是其 par 的左/右
+	{ return ch[p[x]][1] == x; }
 	void applyRev(int x) {
 		if (!x) return;
 		swap(ch[x][0], ch[x][1]);
@@ -33,9 +31,8 @@ struct LinkCutTree { // 1-based
 		apply(ch[x][1], tag[x]);
 		tag[x] = Tag(); */
 	}
-	void pull(int x) {
-		info[x].pull(info[ch[x][0]], info[ch[x][1]]);
-	}
+	void pull(int x)
+	{ info[x].pull(info[ch[x][0]], info[ch[x][1]]); }
 	void pushAll(int x) {
 		if (!isrt(x)) pushAll(p[x]);
 		push(x);
@@ -65,17 +62,15 @@ struct LinkCutTree { // 1-based
 		}
 		return c;
 	}
-	void makeRoot(int x) { // x 變成所在樹的根
-		access(x), splay(x), applyRev(x);
-	}
+	void makeRoot(int x) // x 變成所在樹的根
+	{ access(x), splay(x), applyRev(x); }
 	int findRoot(int x) {
 		access(x), splay(x);
 		while (ch[x][0]) push(x), x = ch[x][0];
 		splay(x); return x;
 	}
-	void split(int rt, int x) { // 以 rt 為根, x 為子樹根
-		makeRoot(x), access(rt), splay(rt);
-	}
+	void split(int rt, int x) // 以 rt 為根, x 為子樹根
+	{ makeRoot(x), access(rt), splay(rt); }
 	void link(int rt, int x) { // 以 rt 為根, x 為子樹根
 		makeRoot(rt), p[rt] = x;
 	}
@@ -84,13 +79,10 @@ struct LinkCutTree { // 1-based
 		ch[rt][0] = p[x] = 0;
 		pull(rt);
 	}
-	bool connected(int x, int y) {
-		makeRoot(x);
-		return findRoot(y) == x;
-	}
-	bool neighbor(int x, int y) {
-		return connected(x, y) && p[y] == x && !ch[y][0];
-	}
+	bool connected(int x, int y)
+	{ makeRoot(x); return findRoot(y) == x; }
+	bool neighbor(int x, int y)
+	{ return connected(x, y) && p[y] == x && !ch[y][0]; }
 	void modify(int x, const Info &i) {
 		access(x), splay(x);
 		info[x] = i, pull(x);
@@ -98,10 +90,8 @@ struct LinkCutTree { // 1-based
 	void pathApply(int x, int y, const Tag &t) { // x, y 要連通
 		split(x, y), apply(x, t);
 	} */
-	Info pathQuery(int x, int y) { // x, y 要連通
-		split(x, y);
-		return info[x];
-	}
+	Info pathQuery(int x, int y) // x, y 要連通
+	{ split(x, y); return info[x]; }
 }; // Tag: 0b3c49
 /* const int Mod = 51061;
 struct Tag {

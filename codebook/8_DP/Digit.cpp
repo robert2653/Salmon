@@ -18,13 +18,12 @@ ll solve(string s) {
 			if (i != 0 && i != 1 && i != 8) continue;
 			bool nlim = lim && i == lst;
 			now[p] = i;
-			if (f0 && i == 0) { // 處理前導零
+			if (f0 && i == 0) // 處理前導零
 				res += self(p - 1, eff - 1, true, nlim);
-			} else if (p > eff / 2) { // 前半段
+			else if (p > eff / 2) // 前半段
 				res += self(p - 1, eff, false, nlim);
-			} else if (now[p] == now[eff - p + 1]) {
+			else if (now[p] == now[eff - p + 1])
 				res += self(p - 1, eff, false, nlim);
-			}
 		}
 		if (!lim && !f0) memo[p][eff] = res;
 		return res;
@@ -74,11 +73,9 @@ ll solve(ll x) { // 建 a...
 		for (int i = 0; i <= lst; i++) {
 			if (prv != -1 && abs(i - prv) < 2) continue;
 			bool nlim = lim && i == lst;
-			if (f0 && i == 0) { // 處理前導零
+			if (f0 && i == 0) // 處理前導零
 				res += self(p - 1, -1, true, nlim);
-			} else {
-				res += self(p - 1, i, false, nlim);
-			}
+			else res += self(p - 1, i, false, nlim);
 		}
 		if (!lim && !f0) memo[p][prv] = res;
 		return res;

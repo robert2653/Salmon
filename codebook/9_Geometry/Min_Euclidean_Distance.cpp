@@ -28,10 +28,10 @@ struct Info {
 	ll distl, distr;
 	ll f(const Info &i) {
 		ll ret = 0;
-		if (i.L[0] > x[0]) ret += (i.L[0] - x[0]) * (i.L[0] - x[0]);
-		if (i.R[0] < x[0]) ret += (x[0] - i.R[0]) * (x[0] - i.R[0]);
-		if (i.L[1] > x[1]) ret += (i.L[1] - x[1]) * (i.L[1] - x[1]);
-		if (i.R[1] < x[1]) ret += (x[1] - i.R[1]) * (x[1] - i.R[1]);
+		for (int k = 0; k < DIM; k++) {
+			ll d = max({i.L[k] - x[k], x[k] - i.R[k], 0LL});
+			ret += d * d;
+		}
 		return ret;
 	}
 	void pull(const Info &l, const Info &r) {
@@ -78,8 +78,9 @@ struct KDTree { // 1-indexed
 	}
 	ll ans = 9E18;
 	ll dist(int a, int b) {
-		return (info[a].x[0] - info[b].x[0]) * (info[a].x[0] - info[b].x[0]) + 
-		(info[a].x[1] - info[b].x[1]) * (info[a].x[1] - info[b].x[1]);
+		ll dx = info[a].x[0] - info[b].x[0];
+		ll dy = info[a].x[1] - info[b].x[1];
+		return dx * dx + dy * dy;
 	}
 	void query(int p, int x) {
 		if (!p) return;

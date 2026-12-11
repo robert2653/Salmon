@@ -3,7 +3,7 @@ template<class Info, class Tag> struct LazySegmentTree {
 	vector<Info> info;
 	vector<Tag> tag;
 	LazySegmentTree(int n) : n(n), info(4 << __lg(n)), tag(4 << __lg(n)) {}
-	LazySegmentTree(const vector<Info> &v) : n(v.size()), info(4 << __lg(n)), tag(4 << __lg(n)) {
+	LazySegmentTree(vector<Info> v) : n(v.size()), info(4 << __lg(n)), tag(4 << __lg(n)) {
 		auto build = [&](auto &&self, int p, int l, int r) {
 			if (r - l == 1) {
 				info[p] = v[l];
@@ -17,7 +17,7 @@ template<class Info, class Tag> struct LazySegmentTree {
 		build(build, 1, 0, n);
 	}
 	void pull(int p) { info[p] = info[2 * p] + info[2 * p + 1]; }
-	void apply(int p, int l, int r, const Tag &t) {
+	void apply(int p, int l, int r, Tag t) {
 		info[p].apply(t, l, r);
 		tag[p].apply(t);
 	}
@@ -27,8 +27,8 @@ template<class Info, class Tag> struct LazySegmentTree {
 		apply(2 * p + 1, m, r, tag[p].offset(m - l)); // tag 可位移 (m - l)
 		tag[p] = Tag();
 	}
-	void modify(int x, const Info &i) { modify(1, 0, n, x, i); }
-	void modify(int p, int l, int r, int x, const Info &i) {
+	void modify(int x, Info i) { modify(1, 0, n, x, i); }
+	void modify(int p, int l, int r, int x, Info i) {
 		if (r - l == 1) {
 			info[p] = i; // add use +=
 			return;
@@ -47,8 +47,8 @@ template<class Info, class Tag> struct LazySegmentTree {
 		push(p, l, r);
 		return query(2 * p, l, m, ql, qr) + query(2 * p + 1, m, r, ql, qr);
 	}
-	void rangeApply(int ql, int qr, const Tag &t) { rangeApply(1, 0, n, ql, qr, t); }
-	void rangeApply(int p, int l, int r, int ql, int qr, const Tag &t) {
+	void rangeApply(int ql, int qr, Tag t) { rangeApply(1, 0, n, ql, qr, t); }
+	void rangeApply(int p, int l, int r, int ql, int qr, Tag t) {
 		if (qr <= l || ql >= r) return;
 		if (ql <= l && r <= qr) {
 			apply(p, l, r, t.offset(l - ql)); // tag 可位移 (l - ql)
@@ -74,19 +74,19 @@ template<class Info, class Tag> struct LazySegmentTree {
 	} */
 };
 struct Tag { // 有些 Tag 不用 push 例如 sweepLine
-	void apply(const Tag &t) {}
+	void apply(Tag t) {}
 	Tag offset(int d) const { return *this; } // return copy
 };
 struct Info {
-	void apply(const Tag &t, int l, int r) {} /*
-	Info &operator=(const Info &i) { // partial assignment
+	void apply(Tag t, int l, int r) {} /*
+	Info &operator=(Info i) { // partial assignment
 		return *this;
 	}
-	Info &operator+=(const Info &i) { // leaf add
+	Info &operator+=(Info i) { // leaf add
 		return *this = *this + i;
 	} */
 };
-Info operator+(const Info &a, const Info &b) {
+Info operator+(Info a, Info b) {
 	Info c;
 	return c;
 }

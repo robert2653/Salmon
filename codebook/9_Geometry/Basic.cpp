@@ -14,9 +14,9 @@ template<class T> struct Pt {
 };
 using P = Pt<double>; // 0184e8
 istream &operator>>(istream &is, P &p) { return is >> p.x >> p.y; }
-ostream &operator<<(ostream &os, const P &p) {
+ostream &operator<<(ostream &os, P p) {
 	return os << "(" << p.x << ", " << p.y << ")";
-} // 716e78
+} // 546cae
 
 struct Line { P a, b; };
 template<class T> T dot(Pt<T> a, Pt<T> b) { return a.x * b.x + a.y * b.y; }

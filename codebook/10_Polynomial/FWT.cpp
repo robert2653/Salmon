@@ -1,4 +1,4 @@
-template<class T> void fwt(vector<T> &a, bool inv = false) {
+template<class T> void fwt(vector<T> &a, bool inv = 0) {
 	// Or : [[1, 0], [1, 1]] <-> [[1, 0], [-1, 1]]
 	// And: [[1, 1], [0, 1]] <-> [[1, -1], [0, 1]]
 	// Xor: [[1, 1], [1, -1]] <-> [[0.5, 0.5], [0.5, -0.5]]
@@ -6,8 +6,8 @@ template<class T> void fwt(vector<T> &a, bool inv = false) {
 	int n = 1;
 	while (n < a.size()) n *= 2;
 	a.resize(n);
-	for (int i = 1; i < n; i *= 2) {
-		for (int j = 0; j < n; j += 2 * i) {
+	for (int i = 1; i < n; i *= 2)
+		for (int j = 0; j < n; j += 2 * i)
 			for (int k = 0; k < i; k++) {
 				T x = a[j + k];
 				T y = a[i + j + k];
@@ -19,6 +19,4 @@ template<class T> void fwt(vector<T> &a, bool inv = false) {
 					a[i + j + k] = (x - y) / 2;
 				}
 			}
-		}
-	}
 }

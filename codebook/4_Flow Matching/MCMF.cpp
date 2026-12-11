@@ -42,7 +42,7 @@ template<class Tf, class Tc> struct MCMF {
 	pair<Tf, Tc> work(int s_, int t_, Tf need) {
 		s = s_, t = t_;
 		Tf flow{}; Tc cost{};
-		while (spfa()) { // dijkstra: flow == 0 ? spfa() : dijkstra()
+		while (spfa()) { // flow == 0 ? spfa() : dijkstra()
 			Tf f = need;
 			for (int i = t; i != s; i = e[rt[i] ^ 1].to)
 				f = min(f, e[rt[i]].cap - e[rt[i]].f);

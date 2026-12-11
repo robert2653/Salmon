@@ -4,7 +4,7 @@ struct Poly : public vector<Mint<P>> {
 	Poly(const vector<Z> &a) : vector<Z>(a) {}
 	Poly operator-() const {
 		vector<Z> res(this->size());
-		for (int i = 0; i < int(res.size()); i++) res[i] = -(*this)[i];
+		for (int i = 0; i < res.size(); i++) res[i] = -(*this)[i];
 		return Poly(res);
 	}
 	friend Poly operator+(Poly a, Poly b) {
@@ -33,18 +33,15 @@ struct Poly : public vector<Mint<P>> {
 	Poly &operator*=(Poly a) { return *this = *this * a; }
 	Poly &operator*=(Z a) { return *this = *this * a; }
 	Poly &operator/=(Z a) { return *this = *this / a; }
-	// 53f01c
+	// b68cdb
 	Poly shift(int k) const { // 乘 x^k, k < 0 時捨去低次項
 		if (k >= 0) {
 			auto b = *this;
 			b.insert(b.begin(), k, 0);
 			return b;
-		} else if (this->size() <= -k) {
-			return Poly();
-		} else {
-			return Poly(this->begin() + (-k), this->end());
-		}
-	} // e6ab95
+		} else if (this->size() <= -k) return Poly();
+		else return Poly(this->begin() + (-k), this->end());
+	} // 8597c3
 	Poly trunc(int k) const {
 		Poly f = *this; f.resize(k); return f;
 	} // 217dbc
@@ -84,8 +81,8 @@ struct Poly : public vector<Mint<P>> {
 		return (f.log(m - i * k) * Z(k)).exp(m - i * k).shift(i * k) * power(v, k);
 	} // 23cb76
 	Poly sqrt(int m) const { // need quadraticResidue, 無解回傳空
-		int k = 0;
-		while (k < this->size() && (*this)[k].x == 0) k++; // 找前導零
+		int k = 0; // 找前導零
+		while (k < this->size() && (*this)[k].x == 0) k++;
 		if (k == this->size()) return Poly(m); // 全零多項式
 		if (k % 2 != 0) return Poly(); // 無解: 最低次項為奇數
 		int s = quadraticResidue((*this)[k]);
@@ -137,7 +134,7 @@ struct Poly : public vector<Mint<P>> {
 		build(1, 0, n);
 		function<void(int, int, int, const Poly &)> work = [&](int p, int l, int r, const Poly &num) {
 			if (r - l == 1) {
-				if (l < int(ans.size())) ans[l] = num[0];
+				if (l < ans.size()) ans[l] = num[0];
 			} else {
 				int m = (l + r) / 2;
 				work(2 * p, l, m, num.mulT(q[2 * p + 1]).trunc(m - l));
@@ -146,5 +143,5 @@ struct Poly : public vector<Mint<P>> {
 		};
 		work(1, 0, n, mulT(q[1].inv(n)));
 		return ans;
-	} // 9698d5
+	} // d86335
 };

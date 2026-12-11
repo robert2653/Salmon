@@ -17,7 +17,7 @@ struct Z { // simple
 	Z &operator-=(Z a) { if ((x -= a.x) < 0) x += P; return *this; }
 	Z &operator*=(Z a) { x = 1LL * x * a.x % P; return *this; }
 	Z &operator/=(Z a) { return *this *= a.inv(); }
-	
+
 	friend Z operator+(Z a, Z b) { return a += b; }
 	friend Z operator-(Z a, Z b) { return a -= b; }
 	friend Z operator*(Z a, Z b) { return a *= b; }
@@ -43,7 +43,7 @@ template<int P> struct Mint {
 	Mint &operator-=(Mint a) { if ((x -= a.x) < 0) x += p(); return *this; }
 	Mint &operator*=(Mint a) { x = 1LL * x * a.x % p(); return *this; }
 	Mint &operator/=(Mint a) { return *this *= a.inv(); }
-	
+
 	friend Mint operator+(Mint a, Mint b) { return a += b; }
 	friend Mint operator-(Mint a, Mint b) { return a -= b; }
 	friend Mint operator*(Mint a, Mint b) { return a *= b; }
@@ -57,22 +57,20 @@ template<int P> struct Mint {
 	} // d01053 */
 };
 using Z = Mint<P>; // 426039
-
 vector<Z> fac, invfac, inv;
 void init(int n) {
 	fac.resize(n + 1);
 	invfac.resize(n + 1);
 	inv.resize(n + 1);
 	fac[0] = invfac[0] = 1;
-	for (int i = 1; i <= n; i++) {
+	for (int i = 1; i <= n; i++)
 		fac[i] = fac[i - 1] * i;
-	}
 	invfac[n] = fac[n].inv();
 	for (int i = n; i > 0; i--) {
 		invfac[i - 1] = invfac[i] * i;
 		inv[i] = invfac[i] * fac[i - 1];
 	}
-} // c5dd4f
+} // 43b7ba
 Z binom(int n, int m) {
 	if (n < m || m < 0) return 0;
 	return fac[n] * invfac[m] * invfac[n - m];

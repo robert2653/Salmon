@@ -1,4 +1,4 @@
-// find s[i] = c[0] * s[i - 1] + c[1] * s[i - 2] + ... + c[k - 1] * s[i - k] 
+// s[i] = c[0] * s[i - 1] + ... + c[k - 1] * s[i - k]
 // return : c(x) = 1 - c_0x - c_1x^2 - ... - c_{k-1}x^k
 Poly berlekampMassey(const Poly &s) { // O(n^2)
 	Poly c, oldC;

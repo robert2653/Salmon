@@ -12,10 +12,7 @@ struct SAM {
 	};
 	vector<Node> t;
 	SAM() : t(1) {}
-	int newNode() {
-		t.emplace_back();
-		return t.size() - 1;
-	}
+	int newNode() { t.emplace_back(); return t.size() - 1; }
 	int extend(int p, int c) {
 		int cur = newNode();
 		t[cur].len = t[p].len + 1;
@@ -61,7 +58,7 @@ void solve(int n, string s, ll k) { // Substring Order II
 	} (0);
 
 	vector<ll> dp(sz, -1);
-	// for any path from root, how many substring's prefix is the the path string
+	// # substrings whose prefix is the path string from root
 	[&](this auto &&self, int u) -> ll {
 		if (dp[u] != -1) return dp[u];
 		dp[u] = cnt[u]; // distinct: = 1

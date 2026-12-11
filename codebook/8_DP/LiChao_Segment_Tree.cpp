@@ -19,10 +19,7 @@ template<class T, class F = less<T>> struct LiChaoSeg {
 	void rangeAddLine(Line<T> line, ll ql, ll qr) { rangeUpdate(0, lo, hi, ql, qr, line); }
 	T query(ll x) { return query(x, 0, lo, hi); }
 private:
-	int newNode() {
-		nd.emplace_back();
-		return nd.size() - 1;
-	}
+	int newNode() { nd.emplace_back(); return nd.size() - 1; }
 	void update(int p, ll l, ll r, Line<T> line) {
 		ll m = (l + r) >> 1; // lo < 0 時 /2 會錯 (向 0 取整)
 		bool lp = cmp(line.eval(l), nd[p].line.eval(l));

@@ -1,6 +1,6 @@
 // ak = sum_{d|k} a[d] (zeta, a \ast 1)
 // ck = sum_{d|k} mu[d] * a[k/d] (inv zeta, a \ast mu)
-template<class T> vector<T> zeta(vector<T> a, bool inv = false) {
+template<class T> vector<T> zeta(vector<T> a, bool inv = 0) {
 	int n = a.size() - 1;
 	for (int p : primes)
 		if (inv) for (int i = n / p; i >= 1; i--) a[i * p] -= a[i];

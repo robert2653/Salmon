@@ -1,6 +1,6 @@
 // Require: Mint, NTT
 using i128 = __int128_t;
-vector<i128> arbitraryMult(const vector<int> &a, const vector<int> &b) {
+vector<i128> arbitraryMult(vector<int> a, vector<int> b) {
 	auto x = conv(vector<Z1>(a.begin(), a.end()), vector<Z1>(b.begin(), b.end()));
 	auto y = conv(vector<Z2>(a.begin(), a.end()), vector<Z2>(b.begin(), b.end()));
 	auto z = conv(vector<Z3>(a.begin(), a.end()), vector<Z3>(b.begin(), b.end()));

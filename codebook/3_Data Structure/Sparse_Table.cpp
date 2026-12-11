@@ -3,10 +3,8 @@ template<class T, class F = less<T>> struct RMQ { // [l, r)
 	F cmp = F();
 	vector<vector<T>> g;
 	RMQ() {}
-	RMQ(const vector<T> &a, F cmp = F()) : cmp(cmp) {
-		init(a);
-	}
-	void init(const vector<T> &a) {
+	RMQ(vector<T> a, F cmp = F()) : cmp(cmp) { init(a); }
+	void init(vector<T> a) {
 		n = a.size();
 		if (!n) return;
 		int lg = __lg(n);

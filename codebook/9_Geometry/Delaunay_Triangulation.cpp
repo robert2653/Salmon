@@ -1,11 +1,11 @@
-// no point strictly inside any triangle's circumcircle, <= 3n edges
-// P = Pt<ll>, points must be distinct; edge (id[u], id[v]) for v in g[u]
+// no point strictly inside any circumcircle, <= 3n edges
+// P = Pt<ll>, distinct points; edges (id[u], id[v]), v in g[u]
 struct Delaunay {
 	int n;
 	vector<int> id; // sorted index -> original index
 	vector<P> p;
 	vector<set<int>> g;
-	Delaunay(const vector<P> &a) : n(a.size()), id(n), p(n), g(n) {
+	Delaunay(vector<P> a) : n(a.size()), id(n), p(n), g(n) {
 		iota(id.begin(), id.end(), 0);
 		sort(id.begin(), id.end(), [&](int i, int j) { return a[i] < a[j]; });
 		for (int i = 0; i < n; i++) p[i] = a[id[i]];

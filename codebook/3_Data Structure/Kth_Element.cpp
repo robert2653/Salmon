@@ -1,7 +1,7 @@
 template<class T> struct StaticKth : PST<int> {
 	int dct(T x) { return lower_bound(s.begin(), s.end(), x) - s.begin(); }
 	vector<T> a, s; // array, sorted
-	StaticKth(const vector<T> &a, const vector<T> &s) : a(a), s(s), PST<int>(s.size()) {
+	StaticKth(vector<T> a, vector<T> s) : a(a), s(s), PST<int>(s.size()) {
 		assert(is_sorted(s.begin(), s.end()));
 		for (int i = 0; i < a.size(); i++) {
 			createVersion(i);

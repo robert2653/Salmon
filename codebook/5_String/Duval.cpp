@@ -1,6 +1,6 @@
 // duval_algorithm
 // 將字串分解成若干個非嚴格遞減的非嚴格遞增字串
-template<class T> vector<T> duval(const T &s) {
+template<class T> vector<T> duval(T s) {
 	int i = 0, n = s.size();
 	vector<T> res;
 	while (i < n) {
