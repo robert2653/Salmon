@@ -1,6 +1,6 @@
 const int N = 2E5;
 const int Lg = __lg(N); // __lg(max(n, qi)), [0, Lg]
-int cht[N][Lg];
+int cht[N][Lg + 1];
 struct FuntionalGraph {
 	int n, cnt = 0;
 	vector<int> g, bel, id, cycsz, in, top, hei;
