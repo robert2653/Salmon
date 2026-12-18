@@ -9,13 +9,12 @@ for (int j = 0; j < k; j++) {
 	[&](this auto &&self, int l, int r, int optl, int optr) {
 		if (l > r) return;
 		int m = (l + r) / 2, opt = 0;
-		ndp[m] = inf;
 		for (int i = optl; i <= min(m - 1, optr); i++) {
 			ll x = dp[i] + getCost(i, m);
 			if (x < ndp[m]) ndp[m] = x, opt = i;
 		}
 		self(l, m - 1, optl, opt);
 		self(m + 1, r, opt, optr);
-	} (1, n, j, n - 1);
+	} (j + 1, n, j, n - 1);
 	dp = ndp;
 }
